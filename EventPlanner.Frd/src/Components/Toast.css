@@ -1,0 +1,105 @@
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 20px 32px;
+  border-radius: 28px;
+  font-weight: 800;
+  font-size: 16px;
+  min-width: 360px;
+  max-width: 480px;
+  backdrop-filter: blur(40px);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 8px 32px rgba(0, 0, 0, 0.06);
+  animation: slideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+  word-wrap: break-word;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: relative;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+.toast::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 28px 28px 0 0;
+}
+
+.toast-success {
+  background: rgba(255, 255, 255, 0.95);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.toast-success::before {
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+}
+
+.toast-error {
+  background: rgba(255, 255, 255, 0.95);
+  color: #7f1d1d;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.toast-error::before {
+  background: linear-gradient(90deg, transparent, #ef4444, transparent);
+}
+
+.toast-info {
+  background: rgba(255, 255, 255, 0.95);
+  color: #78350f;
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.toast-info::before {
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+.toast-warning {
+  background: rgba(255, 255, 255, 0.95);
+  color: #78350f;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.toast-warning::before {
+  background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .toast-container {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+  }
+  
+  .toast {
+    min-width: auto;
+    max-width: none;
+  }
+}
